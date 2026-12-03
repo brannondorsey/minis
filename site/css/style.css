@@ -655,6 +655,22 @@ body[data-view="stickers"] {
   pointer-events: none;
 }
 
+/* On wider screens, keep the controls (and credits) up in the header row.
+   Some Android browsers (e.g. Chrome on foldables) clip the bottom of the
+   viewport without reporting it via safe-area insets, which hid them. */
+@media (min-width: 641px) {
+  .tools {
+    top: calc(17px + env(safe-area-inset-top));
+    bottom: auto;
+  }
+
+  body[data-view="stickers"] .foot {
+    top: calc(23px + env(safe-area-inset-top));
+    bottom: auto;
+    padding-bottom: 0;
+  }
+}
+
 @media (max-width: 640px) {
   body[data-view="stickers"] .foot {
     display: none;
